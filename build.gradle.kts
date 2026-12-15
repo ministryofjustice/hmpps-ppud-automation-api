@@ -65,7 +65,7 @@ dependencies {
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
 
-  implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.0.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.1.0")
 
   // OAuth dependencies
   implementation("org.springframework.boot:spring-boot-starter-security")
@@ -74,7 +74,11 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
 
   // OpenAPI dependencies
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.1.1")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
+  // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
+  constraints {
+    implementation("org.webjars:swagger-ui:5.34.1")
+  }
 
   testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
@@ -83,7 +87,11 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-starter-cache-test")
   testImplementation("org.springframework.boot:spring-boot-starter-data-redis-test")
 
-  testImplementation("org.mock-server:mockserver-netty:5.15.0")
+  testImplementation("org.mock-server:mockserver-netty:5.15.0") {
+    exclude(group = "io.swagger.core.v3", module = "swagger-core")
+    exclude(group = "io.swagger.core.v3", module = "swagger-models")
+    exclude(group = "io.swagger.core.v3", module = "swagger-annotations")
+  }
   testImplementation("io.jsonwebtoken:jjwt:0.13.0")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
 }
