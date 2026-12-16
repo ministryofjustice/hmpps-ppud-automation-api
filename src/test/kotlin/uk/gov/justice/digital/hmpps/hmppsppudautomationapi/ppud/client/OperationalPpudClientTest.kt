@@ -604,7 +604,7 @@ class OperationalPpudClientTest {
       val inOrder = inOrder(recallPage, webDriverNavigation)
       then(webDriverNavigation).should(inOrder).to(absoluteUrl)
       then(recallPage).should(inOrder).uploadMandatoryDocument(uploadMandatoryDocumentRequest, filepath)
-      then(recallPage).should(inOrder).markMandatoryDocumentAsReceived(uploadMandatoryDocumentRequest.category)
+      then(recallPage).should(inOrder).markMandatoryDocumentAsReceived()
       then(recallPage).should(inOrder).throwIfInvalid()
     }
   }

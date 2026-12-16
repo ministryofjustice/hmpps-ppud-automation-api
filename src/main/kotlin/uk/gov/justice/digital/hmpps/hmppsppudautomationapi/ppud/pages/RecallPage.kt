@@ -285,21 +285,13 @@ internal class RecallPage(
     uploadDocument(request.category.documentType, request.category.title, request.owningCaseworker, filepath)
   }
 
-  fun markMandatoryDocumentAsReceived(documentCategory: DocumentCategory) {
-    val missingCheckbox = missingMandatoryDocumentsMap[documentCategory]
-    if (missingCheckbox != null) {
-      if (missingCheckbox.isDisplayed) {
-        pageHelper.selectCheckboxValue(missingCheckbox, false)
-      }
-      if (extractMissingMandatoryDocuments().isEmpty()) {
-        pageHelper.selectDropdownOptionIfNotBlank(
-          mandatoryDocumentsReceivedDropdown,
-          "Yes",
-          "mandatory documents received",
-        )
-      }
-      saveButton.click()
-    }
+  fun markMandatoryDocumentAsReceived() {
+    pageHelper.selectDropdownOptionIfNotBlank(
+      mandatoryDocumentsReceivedDropdown,
+      "Yes",
+      "mandatory documents received",
+    )
+    saveButton.click()
   }
 
   fun uploadAdditionalDocument(request: UploadAdditionalDocumentRequest, filepath: String) {
