@@ -155,7 +155,7 @@ class RecallMandatoryDocumentUploadTest : IntegrationTestBase() {
   }
 
   @Test
-  fun `given valid values in request body for Recall Request Email when upload document called then document is uploaded`() {
+  fun `given valid values in request body for Recall Request Email when upload document called then all mandatory documents are marked as received`() {
     val recallId = createTestRecallInPpud(offenderId, releaseId)
     val documentId = UUID.randomUUID()
     setupDocumentManagementMockToReturnDocument(documentId)
@@ -176,8 +176,8 @@ class RecallMandatoryDocumentUploadTest : IntegrationTestBase() {
       .jsonPath("recall.documents.size()").isEqualTo(1)
       .jsonPath("recall.documents[0].title").isEqualTo(documentCategory.title)
       .jsonPath("recall.documents[0].documentType").isEqualTo(expectedDocumentType)
-      .jsonPath("recall.missingMandatoryDocuments.size()").isEqualTo(6)
-      .jsonPath("recall.missingMandatoryDocuments").value(doesNotContain(documentCategory.toString()))
+      .jsonPath("recall.allMandatoryDocumentsReceived").isEqualTo("Yes")
+      .jsonPath("recall.missingMandatoryDocuments.size()").isEqualTo(0)
   }
 
   @Test
