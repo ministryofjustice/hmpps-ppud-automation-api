@@ -430,7 +430,7 @@ fun generateAddMinuteRequest(
 
 fun generateRecall(id: String = randomPpudId()): Recall = Recall(
   id = id,
-  allMandatoryDocumentsReceived = "No",
+  allMandatoryDocumentsReceived = "Yes",
   decisionDateTime = randomTimeToday(),
   documents = emptyList(),
   isInCustody = Random.nextBoolean(),
