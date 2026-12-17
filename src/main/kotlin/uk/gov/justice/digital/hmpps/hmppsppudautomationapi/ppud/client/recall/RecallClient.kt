@@ -53,7 +53,10 @@ internal class RecallClient {
       // Find the matching recall to extract the release ID from that
       navigateToMatchingRecall(releaseId, recallRequest.receivedDateTime, recallRequest.recommendedTo)
     } else {
+      val existingRecall = recallPage.extractCreatedRecallDetails()
       recallPage.markMandatoryDocumentAsReceived()
+      recallPage.throwIfInvalid()
+      return existingRecall
     }
 
     return recallPage.extractCreatedRecallDetails()
