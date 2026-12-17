@@ -90,7 +90,9 @@ internal class RecallClientTest {
       then(navigationTreeViewComponent).should(never()).navigateToNewRecallFor(any())
       then(recallPage).should(never()).createRecall(any(), any())
       then(recallPage).should(never()).addContrabandMinuteIfNeeded(createRecallRequest)
-      then(recallPage).should().extractCreatedRecallDetails()
+      then(recallPage).should(inOrder).extractCreatedRecallDetails()
+      then(recallPage).should(inOrder).markMandatoryDocumentAsReceived()
+      then(recallPage).should(inOrder).throwIfInvalid()
     }
   }
 

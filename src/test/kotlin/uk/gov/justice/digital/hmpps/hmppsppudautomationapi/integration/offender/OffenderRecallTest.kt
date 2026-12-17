@@ -145,7 +145,7 @@ class OffenderRecallTest : IntegrationTestBase() {
 
     val retrieved = retrieveRecall(id)
     retrieved.jsonPath("recall.id").isEqualTo(id)
-      .jsonPath("recall.allMandatoryDocumentsReceived").isEqualTo("No")
+      .jsonPath("recall.allMandatoryDocumentsReceived").isEqualTo("Yes")
       .jsonPath("recall.decisionDateTime").isEqualTo(decisionDateTime.withoutSeconds())
       .jsonPath("recall.mappaLevel").isEqualTo(PPUD_VALID_MAPPA_LEVEL)
       .jsonPath("recall.owningTeam").isEqualTo(PPUD_EXPECTED_OWNING_TEAM)
@@ -179,7 +179,7 @@ class OffenderRecallTest : IntegrationTestBase() {
 
     val retrieved = retrieveRecall(id)
     retrieved.jsonPath("recall.id").isEqualTo(id)
-      .jsonPath("recall.allMandatoryDocumentsReceived").isEqualTo("No")
+      .jsonPath("recall.allMandatoryDocumentsReceived").isEqualTo("Yes")
       .jsonPath("recall.decisionDateTime").isEqualTo(decisionDateTime.withoutSeconds())
       .jsonPath("recall.mappaLevel").isEqualTo(PPUD_VALID_MAPPA_LEVEL)
       .jsonPath("recall.owningTeam").isEqualTo(PPUD_EXPECTED_OWNING_TEAM)

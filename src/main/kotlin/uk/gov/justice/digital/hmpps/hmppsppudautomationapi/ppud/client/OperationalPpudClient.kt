@@ -119,7 +119,7 @@ internal class OperationalPpudClient(
     performLoggedInOperation {
       driver.navigate().to("$ppudUrl${recallPage.urlFor(recallId)}")
       recallPage.uploadMandatoryDocument(uploadMandatoryDocumentRequest, filepath)
-      recallPage.markMandatoryDocumentAsReceived(uploadMandatoryDocumentRequest.category)
+      recallPage.markMandatoryDocumentAsReceived()
       recallPage.throwIfInvalid()
     }
   }

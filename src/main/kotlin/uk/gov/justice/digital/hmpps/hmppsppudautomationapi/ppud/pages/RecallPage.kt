@@ -263,8 +263,7 @@ internal class RecallPage(
     )
     pageHelper.enterTextIfNotBlank(recommendedToDateInput, LocalDateTime.now().format(dateTimeFormatter))
     pageHelper.selectDropdownOptionIfNotBlank(policeForceDropdown, createRecallRequest.policeForce, "police force")
-    pageHelper.selectDropdownOptionIfNotBlank(mandatoryDocumentsReceivedDropdown, "No", "mandatory documents received")
-    checkAllMissingMandatoryDocuments()
+    pageHelper.selectDropdownOptionIfNotBlank(mandatoryDocumentsReceivedDropdown, "Yes", "mandatory documents received")
 
     // Complete fields that have been updated/refreshed.
     pageHelper.selectDropdownOptionIfNotBlank(
@@ -285,21 +284,13 @@ internal class RecallPage(
     uploadDocument(request.category.documentType, request.category.title, request.owningCaseworker, filepath)
   }
 
-  fun markMandatoryDocumentAsReceived(documentCategory: DocumentCategory) {
-    val missingCheckbox = missingMandatoryDocumentsMap[documentCategory]
-    if (missingCheckbox != null) {
-      if (missingCheckbox.isDisplayed) {
-        pageHelper.selectCheckboxValue(missingCheckbox, false)
-      }
-      if (extractMissingMandatoryDocuments().isEmpty()) {
-        pageHelper.selectDropdownOptionIfNotBlank(
-          mandatoryDocumentsReceivedDropdown,
-          "Yes",
-          "mandatory documents received",
-        )
-      }
-      saveButton.click()
-    }
+  fun markMandatoryDocumentAsReceived() {
+    pageHelper.selectDropdownOptionIfNotBlank(
+      mandatoryDocumentsReceivedDropdown,
+      "Yes",
+      "mandatory documents received",
+    )
+    saveButton.click()
   }
 
   fun uploadAdditionalDocument(request: UploadAdditionalDocumentRequest, filepath: String) {
@@ -361,12 +352,6 @@ internal class RecallPage(
   }
 
   fun urlFor(id: String): String = urlPathTemplate.replace("{id}", id)
-
-  private fun checkAllMissingMandatoryDocuments() {
-    missingMandatoryDocumentsMap.forEach {
-      pageHelper.selectCheckboxValue(it.value, true)
-    }
-  }
 
   private fun extractMissingMandatoryDocuments(): List<DocumentCategory> = if (Select(mandatoryDocumentsReceivedDropdown).firstSelectedOption.text == "No") {
     missingMandatoryDocumentsMap.mapNotNull { if (it.value.isSelected) it.key else null }

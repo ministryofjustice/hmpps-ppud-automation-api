@@ -52,6 +52,11 @@ internal class RecallClient {
       // ID in URL after creating a new one is not the correct ID for the persisted recall.
       // Find the matching recall to extract the release ID from that
       navigateToMatchingRecall(releaseId, recallRequest.receivedDateTime, recallRequest.recommendedTo)
+    } else {
+      val existingRecall = recallPage.extractCreatedRecallDetails()
+      recallPage.markMandatoryDocumentAsReceived()
+      recallPage.throwIfInvalid()
+      return existingRecall
     }
 
     return recallPage.extractCreatedRecallDetails()
